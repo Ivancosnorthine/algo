@@ -1,0 +1,18 @@
+@startuml
+start
+:Recolectar métrica\n(CI, tablero de sprint o monitoreo);
+:Comparar con el umbral definido;
+if (¿Dentro del umbral?) then (sí)
+  :Mantener el plan;
+elseif (¿Cerca del límite?) then (sí)
+  :Analizar la tendencia en la\nsiguiente retrospectiva;
+else (rebasa)
+  :Registrar no conformidad;
+  :Asignar responsable y fecha de cierre;
+  :Analizar causa raíz (5 porqués);
+  :Aplicar acción correctiva o preventiva;
+  :Actualizar requisitos o matriz\nde trazabilidad si aplica;
+endif
+:Documentar la decisión (IEEE 730);
+stop
+@enduml

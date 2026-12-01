@@ -1,0 +1,11 @@
+@startuml
+left to right direction
+rectangle "**Planificar**\nCriterios de aceptación\ny umbrales por historia" as P
+rectangle "**Hacer**\nDesarrollo con puertas\nde calidad en CI" as H
+rectangle "**Verificar**\nRevisión del sprint\ny métricas" as V
+rectangle "**Actuar**\nRetrospectiva y\nacciones de mejora" as A
+P --> H
+H --> V
+V --> A
+A --> P
+@enduml

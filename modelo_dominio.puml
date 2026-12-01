@@ -1,0 +1,122 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+abstract class Usuario {
+  - idUsuario : UUID
+  - nombreCompleto : String
+  - correo : String
+  - telefono : String
+}
+
+class Paciente {
+  - nss : String
+  - fechaNacimiento : Date
+  - grupoSanguineo : String
+}
+
+class Medico {
+  - cedulaProfesional : String
+  - especialidad : String
+}
+
+class Recepcionista {
+  - turno : String
+}
+
+class Sede {
+  - idSede : int
+  - nombre : String
+  - tipo : String
+}
+
+class Cita {
+  - idCita : UUID
+  - fechaHora : DateTime
+  - estado : EstadoCita
+  - modalidad : Modalidad
+  - enlaceVideo : String
+}
+
+class ListaEspera {
+  - posicion : int
+  - fechaSolicitud : DateTime
+}
+
+class ExpedienteClinico {
+  - idExpediente : UUID
+  - fechaCreacion : Date
+  - antecedentes : String
+}
+
+class Alergia {
+  - sustancia : String
+  - severidad : String
+}
+
+class Consulta {
+  - idConsulta : UUID
+  - signosVitales : String
+  - notasEvolucion : String
+  - esUrgencia : boolean
+}
+
+class Diagnostico {
+  - codigoCIE11 : String
+  - descripcion : String
+}
+
+class Receta {
+  - folio : String
+  - fechaVigencia : Date
+}
+
+class DetalleReceta {
+  - dosis : String
+  - cantidad : int
+}
+
+class Medicamento {
+  - clave : String
+  - nombre : String
+  - componenteActivo : String
+  - stock : int
+}
+
+class RegistroAuditoria {
+  - marcaTiempo : DateTime
+  - accion : String
+}
+
+enum EstadoCita {
+  AGENDADA
+  CONFIRMADA
+  CANCELADA
+  COMPLETADA
+  NO_ASISTIO
+}
+
+enum Modalidad {
+  PRESENCIAL
+  VIRTUAL
+}
+
+Usuario <|-- Paciente
+Usuario <|-- Medico
+Usuario <|-- Recepcionista
+
+Paciente "1" *-- "1" ExpedienteClinico : posee >
+ExpedienteClinico "1" *-- "0..*" Alergia : registra >
+ExpedienteClinico "1" *-- "0..*" Consulta : historial >
+Paciente "1" -- "0..*" Cita : solicita >
+Medico "1" -- "0..*" Cita : atiende >
+Sede "1" o-- "0..*" Medico : adscribe >
+Cita "0..*" --> "1" Sede : se realiza en >
+Cita "1" -- "0..1" Consulta : deriva en >
+Paciente "0..*" -- "0..*" ListaEspera : espera en >
+Consulta "1" *-- "1..*" Diagnostico : incluye >
+Consulta "1" *-- "0..1" Receta : genera >
+Receta "1" *-- "1..*" DetalleReceta : contiene >
+DetalleReceta "0..*" --> "1" Medicamento : se refiere a >
+Usuario "1" -- "0..*" RegistroAuditoria : genera >
+RegistroAuditoria "0..*" --> "1" ExpedienteClinico : sobre >
+@enduml

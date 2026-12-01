@@ -1,0 +1,18 @@
+@startuml
+skinparam rectangle {
+  RoundCorner 10
+}
+rectangle "**Objetivo**\nGarantizar que todo acceso\nal expediente quede registrado" as G
+rectangle "**Pregunta 1**\n¿Cada operación produce\nsu registro de auditoría?" as Q1
+rectangle "**Pregunta 2**\n¿Los registros pueden\nalterarse o borrarse?" as Q2
+rectangle "**Pregunta 3**\n¿Se revisan a tiempo los\naccesos de emergencia?" as Q3
+rectangle "**Métrica**\nRegistros completos /\noperaciones (meta 100 %)" as M1
+rectangle "**Métrica**\nIntentos de edición\nrechazados (meta 100 %)" as M2
+rectangle "**Métrica**\nAccesos revisados en < 24 h\n(meta 100 %)" as M3
+G --> Q1
+G --> Q2
+G --> Q3
+Q1 --> M1
+Q2 --> M2
+Q3 --> M3
+@enduml

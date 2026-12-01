@@ -1,0 +1,35 @@
+@startmindmap
+<style>
+mindmapDiagram {
+  .critica { BackgroundColor #F4B6B6 }
+  .alta { BackgroundColor #F9DFA0 }
+  .media { BackgroundColor #CDE6C7 }
+}
+</style>
+* ISO/IEC 25010:2023\nMediConnect Plus
+** Seguridad <<critica>>
+*** Confidencialidad: TLS 1.3, AES-256 (RNF-01)
+*** Autenticidad: 2FA por turno (RNF-01)
+*** No repudio / responsabilidad: log WORM (RNF-04)
+** Protección (safety) <<critica>>
+*** Bloqueo por alergias (RF-04)
+*** Expediente único (RN-01)
+** Fiabilidad <<critica>>
+*** Disponibilidad 99.9 % (RNF-03)
+** Adecuación funcional <<alta>>
+*** RF-01 a RF-07, RN-02
+** Compatibilidad <<alta>>
+*** Farmacia (RF-03, RF-09)
+*** Mensajería (RF-08)
+*** CIE-11 (RES-02)
+left side
+** Capacidad de interacción <<alta>>
+*** Urgencia ≤ 60 s, ≤ 3 pantallas (RF-06)
+** Eficiencia de desempeño <<alta>>
+*** Búsqueda ≤ 1.2 s p95 (RNF-02)
+*** Alerta < 1 s (RF-04)
+** Mantenibilidad <<media>>
+*** Servicios desacoplados
+** Flexibilidad <<media>>
+*** Escalar por servicio
+@endmindmap

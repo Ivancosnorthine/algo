@@ -1,0 +1,43 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam roundcorner 10
+
+actor "Paciente" as PAC
+actor "Recepcionista" as REC
+actor "Médico" as MED
+actor "Sistema de Farmacia" as FAR <<externo>>
+actor "Motor de Notificaciones" as NOT <<servicio>>
+
+rectangle "MediConnect Plus" {
+  usecase "CU-01: Buscar y agendar cita" as CU1
+  usecase "CU-02: Reprogramar / cancelar cita" as CU2
+  usecase "CU-03: Confirmar asistencia" as CU3
+  usecase "CU-04: Liberar cupo a lista de espera" as CU4
+  usecase "CU-05: Registrar ingreso de urgencia" as CU5
+  usecase "CU-06: Realizar consulta médica" as CU6
+  usecase "CU-07: Atender por telemedicina" as CU7
+  usecase "CU-08: Emitir receta electrónica" as CU8
+  usecase "CU-09: Validar alergias" as CU9
+  usecase "CU-10: Iniciar sesión con 2FA" as CU10
+}
+
+PAC --> CU1
+PAC --> CU2
+PAC --> CU3
+REC --> CU1
+REC --> CU2
+REC --> CU5
+MED --> CU6
+
+CU6 ..> CU10 : <<include>>
+CU5 ..> CU10 : <<include>>
+CU6 ..> CU8 : <<include>>
+CU8 ..> CU9 : <<include>>
+CU7 ..> CU6 : <<extend>>\n(modalidad virtual)
+CU4 ..> CU3 : <<extend>>\n(6 h sin confirmar)
+
+CU8 --> FAR
+CU3 --> NOT
+CU4 --> NOT
+@enduml

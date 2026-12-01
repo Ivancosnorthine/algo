@@ -1,0 +1,39 @@
+@startuml
+skinparam componentStyle rectangle
+
+package "Capa de presentación" {
+  [Portal web / App móvil] as UI
+}
+
+package "Capa de acceso" {
+  [API Gateway + Autenticación 2FA] as GW
+}
+
+package "Capa de lógica" {
+  [Servicio de Citas] as CIT
+  [Servicio Clínico] as CLI
+  [Servicio de Telemedicina] as TEL
+  [Servicio de Notificaciones] as NOT
+  [Servicio de Auditoría] as AUD
+}
+
+package "Capa de datos" {
+  database "BD clínica (AES-256)" as BD
+  database "Log WORM" as WORM
+}
+
+cloud "Sistemas externos\n(Farmacia, SMS/correo/WhatsApp)" as EXT
+
+UI --> GW : HTTPS (TLS 1.3)
+GW --> CIT : enruta
+GW --> CLI : enruta
+GW --> TEL : enruta
+CIT --> NOT : evento recordatorio / cupo libre
+CIT --> BD : lee / escribe
+CLI --> BD : lee / escribe
+CLI --> EXT : reserva stock
+NOT --> EXT : envía mensajes
+CLI --> AUD : registra acceso
+GW --> AUD : registra login
+AUD --> WORM : escribe (solo anexar)
+@enduml
